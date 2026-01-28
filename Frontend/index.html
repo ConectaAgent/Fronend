@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta - Tickets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>Conecta</h2>
+            <ul>
+                <li class="menu-item active" data-section="dashboard">Dashboard</li>
+                <li class="menu-item" data-section="tigo-chat">Tigo Chat</li>
+                <li class="menu-item" data-section="tigo-agile">Tigo Agile</li>
+                <li class="menu-item" data-section="amsys">Amsys</li>
+                <li class="menu-item" data-section="callbacks">Callbacks</li>
+            </ul>
+        </nav>
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="section active">
+                <h1>Dashboard</h1>
+                <div class="indicators">
+                    <div class="indicator total">Total Tickets: <span id="total-tickets">0</span></div>
+                    <div class="indicator pending">Pendientes: <span id="pending-tickets">0</span></div>
+                    <div class="indicator observed">Observados: <span id="observed-tickets">0</span></div>
+                    <div class="indicator resolved">Resueltos: <span id="resolved-tickets">0</span></div>
+                </div>
+                <button id="create-ticket-btn" class="primary-btn">Crear Ticket</button>
+                <div class="filters">
+                    <input type="text" id="filter-user" placeholder="Filtrar por Usuario">
+                    <input type="text" id="filter-type" placeholder="Filtrar por Tipo">
+                    <input type="text" id="filter-code" placeholder="Filtrar por Código Cliente">
+                    <input type="text" id="filter-phone" placeholder="Filtrar por Celular">
+                    <button id="apply-filters" class="secondary-btn">Aplicar filtros</button>
+                    <button id="clear-filters" class="secondary-btn">Limpiar filtros</button>
+                </div>
+                <table id="tickets-table">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Tipo</th>
+                            <th>Código Cliente</th>
+                            <th>Celular</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+            <!-- Secciones Tigo Chat, Agile, Amsys -->
+            <section id="tigo-chat" class="section">
+                <h1>Tigo Chat</h1>
+                <div class="filters">
+                    <select id="filter-tigo-chat-status">
+                        <option value="">Todos los Estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Observado">Observado</option>
+                        <option value="Resuelto">Resuelto</option>
+                    </select>
+                    <input type="date" id="filter-tigo-chat-date" placeholder="Filtrar por Fecha">
+                    <button id="apply-tigo-chat-filters" class="secondary-btn">Aplicar filtros</button>
+                    <button id="clear-tigo-chat-filters" class="secondary-btn">Limpiar filtros</button>
+                </div>
+                <button class="primary-btn" onclick="showTickets('Tigo Chat')">Ver Tickets</button>
+                <table class="tickets-section">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Problema</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <!-- Nueva sección Tickets Vencidos -->
+                <h2 class="expired-title">Tickets Vencidos</h2>
+                <table class="expired-section">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Problema</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+            <section id="tigo-agile" class="section">
+                <h1>Tigo Agile</h1>
+                <div class="filters">
+                    <select id="filter-tigo-agile-status">
+                        <option value="">Todos los Estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Observado">Observado</option>
+                        <option value="Resuelto">Resuelto</option>
+                    </select>
+                    <input type="date" id="filter-tigo-agile-date" placeholder="Filtrar por Fecha">
+                    <button id="apply-tigo-agile-filters" class="secondary-btn">Aplicar filtros</button>
+                    <button id="clear-tigo-agile-filters" class="secondary-btn">Limpiar filtros</button>
+                </div>
+                <button class="primary-btn" onclick="showTickets('Tigo Agile')">Ver Tickets</button>
+                <table class="tickets-section">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Problema</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <!-- Nueva sección Tickets Vencidos -->
+                <h2 class="expired-title">Tickets Vencidos</h2>
+                <table class="expired-section">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Problema</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+            <section id="amsys" class="section">
+                <h1>Amsys (Orden Técnica)</h1>
+                <div class="filters">
+                    <select id="filter-amsys-status">
+                        <option value="">Todos los Estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Observado">Observado</option>
+                        <option value="Resuelto">Resuelto</option>
+                    </select>
+                    <input type="date" id="filter-amsys-date" placeholder="Filtrar por Fecha">
+                    <button id="apply-amsys-filters" class="secondary-btn">Aplicar filtros</button>
+                    <button id="clear-amsys-filters" class="secondary-btn">Limpiar filtros</button>
+                </div>
+                <button class="primary-btn" onclick="showTickets('Orden Técnica')">Ver Tickets</button>
+                <table class="tickets-section">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Problema</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <!-- Nueva sección Tickets Vencidos -->
+                <h2 class="expired-title">Tickets Vencidos</h2>
+                <table class="expired-section">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Usuario</th>
+                            <th>Problema</th>
+                            <th>Estado</th>
+                            <th>Observación</th>
+                            <th>Fecha / Hora</th>
+                            <th>Hora Alerta</th>
+                            <th>Cambiar Estado</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+            <!-- Callbacks -->
+            <section id="callbacks" class="section">
+                <h1>Callbacks</h1>
+                <div class="filters">
+                    <select id="filter-callbacks-status">
+                        <option value="">Todos los Estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Completado">Completado</option>
+                    </select>
+                    <input type="date" id="filter-callbacks-date" placeholder="Filtrar por Fecha Programada">
+                    <button id="apply-callbacks-filters" class="secondary-btn">Aplicar filtros</button>
+                    <button id="clear-callbacks-filters" class="secondary-btn">Limpiar filtros</button>
+                </div>
+                <button id="create-callback-btn" class="primary-btn">Agregar Callback</button>
+                <table id="callbacks-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Código Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Motivo</th>
+                            <th>Ticket Relacionado</th>
+                            <th>Fecha Programada</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <!-- Nueva sección Tickets Vencidos (para callbacks, si aplica) -->
+                <h2 class="expired-title">Tickets Vencidos (Relacionados)</h2>
+                <table class="expired-section">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Código Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Motivo</th>
+                            <th>Ticket Relacionado</th>
+                            <th>Fecha Programada</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <!-- Modal Crear Ticket -->
+    <div id="ticket-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ticket-modal')">&times;</span>
+            <h2>Crear Ticket</h2>
+            <form id="ticket-form">
+                <label>Número de Ticket:</label>
+                <input type="text" id="ticket-numero" required placeholder="Ej: 3343234">
+                <label>Usuario:</label>
+                <select id="ticket-usuario" required>
+                    <option value="">Selecciona</option>
+                    <option>Yosue</option><option>Veida</option><option>Saleth</option><option>Rodrigo</option>
+                    <option>Rilda</option><option>Rosario</option><option>Marvo</option><option>Liliana</option>
+                    <option>Fernando</option><option>Cristian</option><option>Karen</option>
+                </select>
+                <label>Tipo:</label>
+                <select id="ticket-tipo" required>
+                    <option value="">Selecciona</option>
+                    <option>Tigo Chat</option>
+                    <option>Tigo Chat (Apps Premium)</option>
+                    <option>Tigo Agile</option>
+                    <option>Orden Técnica</option>
+                </select>
+                <label>Código Cliente:</label>
+                <input type="text" id="ticket-codigo" required>
+                <label>Problema:</label>
+                <textarea id="ticket-problema" required></textarea>
+                <label>Celular (opcional):</label>
+                <input type="text" id="ticket-celular">
+                <div id="alerta-field" style="display: none;">
+                    <label>Hora de Alerta (opcional):</label>
+                    <input type="datetime-local" id="ticket-alerta">
+                </div>
+                <button type="submit" class="primary-btn">Guardar Ticket</button>
+            </form>
+        </div>
+    </div>
+    <!-- Modal Crear Callback -->
+    <div id="callback-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('callback-modal')">&times;</span>
+            <h2>Crear Callback</h2>
+            <form id="callback-form">
+                <label>Cliente:</label>
+                <input type="text" id="callback-cliente" required>
+                <label>Código Cliente:</label>
+                <input type="text" id="callback-codigo" required>
+                <label>Teléfono:</label>
+                <input type="text" id="callback-telefono" required>
+                <label>Motivo:</label>
+                <textarea id="callback-motivo" required></textarea>
+                <label>Ticket Relacionado:</label>
+                <input type="text" id="callback-ticket">
+                <label>Fecha y hora:</label>
+                <input type="datetime-local" id="callback-fecha" required>
+                <button type="submit" class="primary-btn">Guardar Callback</button>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
